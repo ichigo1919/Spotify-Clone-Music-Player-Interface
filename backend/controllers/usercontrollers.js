@@ -23,8 +23,12 @@ export const registeruser = trycatch(async (req, res) => {
         verified: true
     });
 
-    await sendEmail(email, name);
-    await notifyAdmin(email, name);
+    try {
+        await sendEmail(email, name);
+        await notifyAdmin(email, name);
+    } catch (emailError) {
+        console.error("Email sending failed (likely blocked by Gmail on Render), but user was registered:", emailError);
+    }
 
     const Token = jwt.sign(
         { id: newuser._id },
