@@ -4,7 +4,9 @@ import nodemailer from "nodemailer";
 export const sendEmail = async (to, name) => {
     try {
         const transporter = nodemailer.createTransport({
-            service: "gmail",
+            host: "smtp.gmail.com",
+            port: 465,
+            secure: true,
             auth: {
                 user: process.env.USER_MAIL,
                 pass: process.env.PASS_MAIL,
@@ -39,7 +41,9 @@ export const sendEmail = async (to, name) => {
 export const notifyAdmin = async (email, name) => {
     try {
         const transporter = nodemailer.createTransport({
-            service: "gmail",
+            host: "smtp.gmail.com",
+            port: 465,
+            secure: true,
             auth: {
                 user: process.env.USER_MAIL,
                 pass: process.env.PASS_MAIL,
