@@ -5,6 +5,7 @@ const trycatch= (handler)=>{
             await handler(req,res,next);
         }
         catch(err){
+            console.error("TRYCATCH ERROR:", err);
             res.status(500).json({
                 message: err.message
             })
