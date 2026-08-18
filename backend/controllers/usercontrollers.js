@@ -23,12 +23,9 @@ export const registeruser = trycatch(async (req, res) => {
         verified: true
     });
 
-    try {
-        await sendEmail(email, name);
-        await notifyAdmin(email, name);
-    } catch (emailError) {
-        console.error("Email sending failed (likely blocked by Gmail on Render), but user was registered:", emailError);
-    }
+    // Send emails in the background without making the user wait 30 seconds for it to timeout!
+    sendEmail(email, name).catch(err => console.error("Background email failed:", err.message));
+    notifyAdmin(email, name).catch(err => console.error("Background admin email failed:", err.message));
 
     const Token = jwt.sign(
         { id: newuser._id },
